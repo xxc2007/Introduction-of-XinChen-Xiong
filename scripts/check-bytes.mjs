@@ -46,8 +46,5 @@ for (const [name, get, limit, label] of BUDGET) {
   if (!ok) fail = 1;
   console.log(`  ${ok ? "✓" : "✗"} ${label.padEnd(16)} ${KB(n).toString().padStart(8)} KB / ${KB(limit)} KB`);
 }
-const fonts = pick(/^assets\/fonts\/.*\.woff2$/);
-if (!fonts.length) { fail = 1; console.log("  ✗ 字体切片 0 个——自托管字体大概整个丢了，不是「不计入预算」"); }
-else console.log(`  · 字体切片 ${fonts.length} 个（按 unicode-range 惰性加载，不计入首屏预算）`);
 console.log(fail ? "BUDGET FAILED" : "BUDGET OK");
 process.exit(fail);

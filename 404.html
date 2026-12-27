@@ -14,8 +14,8 @@
 <meta name="theme-color" content="#F0EEE6">
 <style>
 /* 这一页零脚本：没有动效、没有交互，静态就能读完。
-   下面这段只服务 404 独有的两个类，位置放在两份外链之前——
-   style.css 加载成功时它说了算，加载失败（或字体切片没下来）时，
+   下面这段只服务 404 独有的两个类，位置放在外链样式之前——
+   style.css 加载成功时它说了算，加载失败时，
    衬线与颜色都退到系统字族和硬编码的纸墨值，页面照样站得住。 */
 .nf-note{max-width:46em;margin-bottom:clamp(26px,3.4vw,40px)}
 .nf-links{list-style:none;max-width:46em;margin-top:clamp(8px,1.4vw,16px);
@@ -26,7 +26,7 @@
   padding:15px 2px;text-decoration:none;
 }
 .nf-links .zh{
-  font-family:var(--serif,Georgia,"Times New Roman","Songti SC","STSong","Noto Serif CJK SC","SimSun",serif);
+  font-family:Georgia,"Times New Roman","Songti SC","STSong","Noto Serif CJK SC","SimSun",serif;
   font-size:clamp(18px,1vw + 14px,22px);font-weight:700;letter-spacing:.03em;
   color:var(--ink,#1F1E1D);
 }
@@ -37,8 +37,7 @@
 <!-- 这一页是全仓唯一**不许用相对路径**的文件：nginx 用 error_page 把它内部重写到任意不存在的地址上，
      访客真正请求的是 /foo/bar 这种带目录的 URL，相对 ./assets/... 会被解析成 /foo/assets/... 而 404——
      于是错误页丢掉样式、四个出口里两个点不动。所以这里一律写根绝对路径。 -->
-<link rel="stylesheet" href="/assets/fonts/noto-serif-sc/wght.css?v=fbb59aef">
-<link rel="stylesheet" href="/assets/css/style.css?v=fbb59aef">
+<link rel="stylesheet" href="/assets/css/style.css?v=93f5627b">
 </head>
 <body>
 
