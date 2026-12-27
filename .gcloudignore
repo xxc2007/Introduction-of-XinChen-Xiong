@@ -1,0 +1,33 @@
+# Exclude non-runtime files from Cloud Run source uploads.
+# Kept runtime files: package.json, cloudrun-server.mjs, index.html, en/,
+# 404.html, robots.txt, sitemap.xml, assets/
+.git/
+.github/
+.gitattributes
+.gitignore
+.env*
+.deploy.env*
+node_modules/
+tests/
+scripts/
+docs/
+deploy/
+tools/
+dependencies.json
+package-lock.json
+README*.md
+SECURITY.md
+LICENSE
+*.map
+*.d.ts
+*.tsbuildinfo
+.cache/
+.turbo/
+coverage/
+*.log
+.DS_Store
+Thumbs.db
+.mimosa/
+.tmp/
+*.bak
+.serve.pid
