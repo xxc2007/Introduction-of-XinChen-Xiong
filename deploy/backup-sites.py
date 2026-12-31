@@ -23,7 +23,7 @@ def upload(path,name):
     return checksum(path,'sha256')
 # Remove only objects already beyond this workflow's retention; never purge another prefix.
 objects=json.loads(run('rclone','lsjson',remote,'--files-only'))
-for prefix,keep in [('static-',2),('comments-',14)]:
+for prefix,keep in [('static-',2),('comments-',7)]:
     matches=sorted([o for o in objects if o['Name'].startswith(prefix)],key=lambda o:o['ModTime'],reverse=True)
     for item in matches[keep:]:run('rclone','deletefile',remote+item['Name'])
 with tempfile.TemporaryDirectory(dir=ROOT) as td:
@@ -55,7 +55,7 @@ with tempfile.TemporaryDirectory(dir=ROOT) as td:
         restored_db=td/'restored.db';restored_db.write_bytes(data)
     con=sqlite3.connect('file:'+str(restored_db)+'?mode=ro',uri=True);assert con.execute('pragma integrity_check').fetchone()[0]=='ok';con.close()
     objects=json.loads(run('rclone','lsjson',remote,'--files-only'))
-    for prefix,keep in [('static-',2),('comments-',14)]:
+    for prefix,keep in [('static-',2),('comments-',7)]:
         matches=sorted([o for o in objects if o['Name'].startswith(prefix)],key=lambda o:o['ModTime'],reverse=True)
         for item in matches[keep:]:run('rclone','deletefile',remote+item['Name'])
     old.update(last_success_utc=today,comments=dynamic.name,comments_sha256=digest,restore_integrity='ok')
