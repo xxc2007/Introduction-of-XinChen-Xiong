@@ -27,4 +27,4 @@ jobs:
             paths-ignore:
               - assets/vendor
               - maplibre
-      - uses: github/codeql-action/analyze@f051dc808ef3645eb0d08647ec751634ec2304ac # v4
+      - uses: github/codeql-action/analyze@6530cf330144226370f985059ecc05a27c93ec2c # v4
